@@ -1,0 +1,66 @@
+@using SocOps.Models
+
+<div class="difficulty-container">
+    <div class="difficulty-content">
+        <button class="btn-back" @onclick="OnBack">← Voltar</button>
+
+        <div class="difficulty-header">
+            <h2>Escolha a Dificuldade</h2>
+            <p>Cada nível oferece um desafio diferente</p>
+        </div>
+
+        <div class="difficulty-grid">
+            <!-- Easy -->
+            <div class="difficulty-card easy">
+                <div class="difficulty-icon">🌟</div>
+                <h3>Fácil</h3>
+                <p class="difficulty-desc">Perfeito para começar</p>
+                <ul class="features">
+                    <li>✓ Mais tempo</li>
+                    <li>✓ Dicas disponíveis</li>
+                    <li>✓ Quadro 5x5</li>
+                </ul>
+                <button class="difficulty-select-btn" @onclick="() => SelectDifficulty(GameDifficulty.Easy)">Jogar</button>
+            </div>
+
+            <!-- Medium -->
+            <div class="difficulty-card medium">
+                <div class="difficulty-icon">⚡</div>
+                <h3>Médio</h3>
+                <p class="difficulty-desc">Um desafio equilibrado</p>
+                <ul class="features">
+                    <li>✓ Ritmo moderado</li>
+                    <li>✓ Sem bônus</li>
+                    <li>✓ Quadro 5x5</li>
+                </ul>
+                <button class="difficulty-select-btn" @onclick="() => SelectDifficulty(GameDifficulty.Medium)">Jogar</button>
+            </div>
+
+            <!-- Hard -->
+            <div class="difficulty-card hard">
+                <div class="difficulty-icon">🔥</div>
+                <h3>Difícil</h3>
+                <p class="difficulty-desc">Para os desafiadores</p>
+                <ul class="features">
+                    <li>✓ Muito rápido</li>
+                    <li>✓ Sem dicas</li>
+                    <li>✓ Quadro 5x5</li>
+                </ul>
+                <button class="difficulty-select-btn" @onclick="() => SelectDifficulty(GameDifficulty.Hard)">Jogar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public EventCallback OnBack { get; set; }
+
+    [Parameter]
+    public EventCallback<GameDifficulty> OnSelect { get; set; }
+
+    private async Task SelectDifficulty(GameDifficulty difficulty)
+    {
+        await OnSelect.InvokeAsync(difficulty);
+    }
+}

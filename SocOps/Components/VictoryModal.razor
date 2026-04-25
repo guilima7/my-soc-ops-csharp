@@ -1,0 +1,85 @@
+@using SocOps.Models
+
+<div class="victory-overlay" @onclick="OnDismiss">
+    <div class="victory-modal" @onclick:stopPropagation="true">
+        <div class="confetti"></div>
+        
+        <div class="victory-content">
+            <div class="victory-icon">🎉</div>
+            
+            <h2 class="victory-title">BINGO!</h2>
+            <p class="victory-subtitle">Parabéns! Você venceu!</p>
+
+            <div class="victory-stats">
+                <div class="stat-box">
+                    <span class="stat-icon">⏱️</span>
+                    <span class="stat-label">Tempo</span>
+                    <span class="stat-result">@ElapsedSeconds s</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-icon">⭐</span>
+                    <span class="stat-label">Dificuldade</span>
+                    <span class="stat-result">@GetDifficultyText(Difficulty)</span>
+                </div>
+            </div>
+
+            <div class="performance-rating">
+                @if (ElapsedSeconds < 60)
+                {
+                    <div class="rating excellent">
+                        <span class="rating-emoji">🏆</span>
+                        <span class="rating-text">Tempo Excelente!</span>
+                    </div>
+                }
+                else if (ElapsedSeconds < 120)
+                {
+                    <div class="rating good">
+                        <span class="rating-emoji">👏</span>
+                        <span class="rating-text">Bom Desempenho!</span>
+                    </div>
+                }
+                else
+                {
+                    <div class="rating decent">
+                        <span class="rating-emoji">✨</span>
+                        <span class="rating-text">Parabéns!</span>
+                    </div>
+                }
+            </div>
+
+            <div class="victory-buttons">
+                <button class="btn btn-play-again" @onclick="OnPlayAgain">
+                    <span>▶ Jogar Novamente</span>
+                </button>
+                <button class="btn btn-menu" @onclick="OnGoMenu">
+                    <span>🏠 Menu</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public int ElapsedSeconds { get; set; }
+
+    [Parameter]
+    public GameDifficulty Difficulty { get; set; }
+
+    [Parameter]
+    public EventCallback OnDismiss { get; set; }
+
+    [Parameter]
+    public EventCallback OnPlayAgain { get; set; }
+
+    [Parameter]
+    public EventCallback OnGoMenu { get; set; }
+
+    private string GetDifficultyText(GameDifficulty difficulty) => difficulty switch
+    {
+        GameDifficulty.Easy => "Fácil 🌟",
+        GameDifficulty.Medium => "Médio ⚡",
+        GameDifficulty.Hard => "Difícil 🔥",
+        _ => "Normal"
+    };
+}

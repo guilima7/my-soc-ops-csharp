@@ -1,0 +1,80 @@
+@using SocOps.Models
+
+<div class="menu-container">
+    <div class="menu-content">
+        <!-- Logo/Title -->
+        <div class="menu-header">
+            <div class="logo">
+                <span class="logo-icon">🎯</span>
+            </div>
+            <h1 class="title">Soc Ops</h1>
+            <p class="subtitle">Social Bingo Challenge</p>
+        </div>
+
+        <!-- Stats Display -->
+        @if (Stats != null)
+        {
+            <div class="stats-card">
+                <div class="stat-item">
+                    <span class="stat-label">Vitórias</span>
+                    <span class="stat-value">@Stats.TotalWins</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-label">Taxa</span>
+                    <span class="stat-value">@Stats.WinRate.ToString("F1")%</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-label">Sequência</span>
+                    <span class="stat-value">@Stats.CurrentStreak</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-label">Melhor Tempo</span>
+                    <span class="stat-value">@(Stats.BestTime > 0 ? $"{Stats.BestTime}s" : "-")</span>
+                </div>
+            </div>
+        }
+
+        <!-- Main Buttons -->
+        <div class="menu-buttons">
+            <button class="btn btn-primary" @onclick="OnStart">
+                <span class="btn-icon">▶</span>
+                <span>Iniciar Jogo</span>
+            </button>
+            
+            <button class="btn btn-secondary" @onclick="OnStats">
+                <span class="btn-icon">📊</span>
+                <span>Ver Estatísticas</span>
+            </button>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <h3>Como Jogar</h3>
+            <ul>
+                <li>✨ Encontre pessoas que correspondem aos critérios</li>
+                <li>🎯 Toque no quadrado quando encontrar uma correspondência</li>
+                <li>🏆 Consiga 5 em linha para ganhar!</li>
+                <li>⚡ Quanto mais rápido, melhor!</li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <div class="menu-footer">
+            <p>Desafie seus amigos no Bingo Social!</p>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public GameStats? Stats { get; set; }
+
+    [Parameter]
+    public EventCallback OnStart { get; set; }
+
+    [Parameter]
+    public EventCallback OnStats { get; set; }
+}

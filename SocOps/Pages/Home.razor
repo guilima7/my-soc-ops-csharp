@@ -6,34 +6,73 @@
 
 <PageTitle>Soc Ops - Social Bingo</PageTitle>
 
-@if (GameService.CurrentGameState == GameState.Start)
+@if (GameService.CurrentGameState == GameState.Menu)
 {
-    <StartScreen OnStart="@GameService.StartGame" />
+    <MainMenu 
+        Stats="@GameService.Stats"
+        OnStart="@(() => GameService.SelectDifficulty(GameDifficulty.Easy))"
+        OnStats="@OnViewStats" />
 }
-else
+else if (GameService.CurrentGameState == GameState.DifficultySelect)
+{
+    <DifficultySelect 
+        OnBack="@GameService.GoToMenu"
+        OnSelect="@OnDifficultySelected" />
+}
+else if (GameService.CurrentGameState == GameState.Playing)
 {
     <GameScreen
         Board="@GameService.Board"
         WinningSquareIds="@GameService.WinningSquareIds"
-        HasBingo="@(GameService.CurrentGameState == GameState.Bingo)"
+        ElapsedSeconds="@GameService.ElapsedSeconds"
         OnSquareClick="@GameService.HandleSquareClick"
-        OnReset="@GameService.ResetGame" />
-
-    @if (GameService.ShowBingoModal)
-    {
-        <BingoModal OnDismiss="@GameService.DismissModal" />
-    }
+        OnReset="@GameService.GoToMenu" />
+}
+else if (GameService.CurrentGameState == GameState.Bingo)
+{
+    <VictoryModal
+        ElapsedSeconds="@GameService.ElapsedSeconds"
+        Difficulty="@GameService.CurrentDifficulty"
+        OnDismiss="@GameService.DismissModal"
+        OnPlayAgain="@OnPlayAgain"
+        OnGoMenu="@GameService.GoToMenu" />
 }
 
 @code {
+    private System.Threading.Timer? _timerHandle;
+
     protected override async Task OnInitializedAsync()
     {
         await GameService.InitializeAsync();
         GameService.OnStateChanged += StateHasChanged;
+        
+        // Start timer to update elapsed time
+        _timerHandle = new System.Threading.Timer(_ =>
+        {
+            GameService.UpdateElapsedTime();
+            StateHasChanged();
+        }, null, System.TimeSpan.Zero, System.TimeSpan.FromSeconds(1));
+    }
+
+    private void OnDifficultySelected(GameDifficulty difficulty)
+    {
+        GameService.SelectDifficulty(difficulty);
+        GameService.StartGame();
+    }
+
+    private void OnPlayAgain()
+    {
+        GameService.StartGame();
+    }
+
+    private void OnViewStats()
+    {
+        // Could show a stats modal or dedicated page
     }
 
     public void Dispose()
     {
         GameService.OnStateChanged -= StateHasChanged;
+        _timerHandle?.Dispose();
     }
 }

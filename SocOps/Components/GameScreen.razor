@@ -1,37 +1,40 @@
 @using SocOps.Models
 
-<div class="flex flex-col min-h-full bg-gray-50">
+<div class="game-screen">
     <!-- Header -->
-    <header class="flex items-center justify-between p-3 bg-white border-b border-gray-200">
-        <button
-            @onclick="OnReset"
-            class="text-gray-500 text-sm px-3 py-1.5 rounded active:bg-gray-100">
-            ← Back
+    <header class="game-header">
+        <button class="btn-menu-game" @onclick="OnReset">
+            <span>← Menu</span>
         </button>
-        <h1 class="font-bold text-gray-900">Soc Ops</h1>
-        <div class="w-16"></div>
+        <div class="game-title">
+            <span class="title-icon">🎯</span>
+            <h1>Soc Ops</h1>
+        </div>
+        <div class="timer-box">
+            <span class="timer-icon">⏱️</span>
+            <span class="timer-value">@ElapsedSeconds.ToString("D2")s</span>
+        </div>
     </header>
 
     <!-- Instructions -->
-    <p class="text-center text-gray-500 text-sm py-2 px-4">
-        Tap a square when you find someone who matches it.
-    </p>
-
-    <!-- Bingo indicator -->
-    @if (HasBingo)
-    {
-        <div class="bg-amber-100 text-amber-800 text-center py-2 font-semibold text-sm">
-            🎉 BINGO! You got a line!
-        </div>
-    }
+    <div class="game-instructions">
+        <p>🔍 Encontre pessoas que correspondem ao quadrado e toque para marcar!</p>
+    </div>
 
     <!-- Board -->
-    <div class="flex-1 flex items-center justify-center p-3">
+    <div class="board-container">
         <BingoBoard
             Board="@Board"
             WinningSquareIds="@WinningSquareIds"
             OnSquareClick="@OnSquareClick" />
     </div>
+
+    <!-- Footer Info -->
+    <footer class="game-footer">
+        <div class="progress-info">
+            <span>Encontrados: @WinningSquareIds.Count/25</span>
+        </div>
+    </footer>
 </div>
 
 @code {
@@ -42,7 +45,7 @@
     public HashSet<int> WinningSquareIds { get; set; } = new();
 
     [Parameter]
-    public bool HasBingo { get; set; }
+    public int ElapsedSeconds { get; set; }
 
     [Parameter]
     public EventCallback<int> OnSquareClick { get; set; }
